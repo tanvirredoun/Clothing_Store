@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,15 +6,17 @@
 
 <body>
 
-    <h1>Online Bookshop</h1>
+    <h1>YOUR CHOICE</h1>
 
    
-    <button>Home</button>
-    <button>About</button>
-    <button>Contact Us</button>
+    <a href="../Homepage/clothingstore.html">Home</a> |
+    <a href="../Homepage/about.html">About</a> |
+    <a href="../Homepage/contact.html">Contact Us</a>
 
 
     <h2>Deliveryman Registration</h2>
+
+    <form action="../../Control/deliverystaff_control.php" method="post">
 
   
 
@@ -57,7 +58,7 @@
                         <option value="">Select Vehicle</option>
                         <option value="Bicycle">Bicycle</option>
                         <option value="Motorcycle">Motorcycle</option>
-                        <option value="Bicycle">Electric Bike</option>
+                        <option value="Electric Bike">Electric Bike</option>
                         <option value="Other">Other</option>
                     </select>
                 </td>
@@ -68,7 +69,7 @@
                 <td>
                     <select name="area" required>
                         <option value="">Select Area</option>
-                        <option value="Bashundhara">Dhaka</option>
+                        <option value="Dhaka">Dhaka</option>
                         <option value="Dinajpur">Dinajpur</option>
                         <option value="Brahmanbaria">Brahmanbaria</option>
                         <option value="Gazipur">Gazipur</option>
@@ -95,7 +96,7 @@
             </tr>
              <tr>
                 <td>Confirm Password:</td>
-                <td><input type="password" name="comfirm password"placeholder="Rewrite your password" required></td>
+                <td><input type="password" name="confirm_password" placeholder="Rewrite your password" required></td>
             </tr>
 
             <tr>
@@ -110,7 +111,7 @@
             <tr>
                 <td >
                     Already have an account?
-                    <button>Login</button>
+                    <a href="../Login/login.html">Login</a>
                 </td>
             </tr>
 

@@ -1,125 +1,241 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manager Registration</title>
+    <link rel="stylesheet" href="m_registration.css">
 </head>
 
-<body>
+<body id="top">
 
-    <h1>Online Bookshop</h1>
-
-    <button>Home</button>
-    <button>About</button>
-    <button>Contact Us</button>
+    <header class="site-header">
+        <h1>YOUR CHOICE</h1>
+        <p class="tagline">Your Style, Your Fashion!</p>
+    </header>
 
     <hr>
 
-    <h2>Manager Registration</h2>
+    <table class="navigation">
+        <tr>
+            <td><a href="../Homepage/clothingstore.html">Home</a></td>
+            <td><a href="../Homepage/about.html">About Us</a></td>
+            <td><a href="../Homepage/contact.html">Contact Us</a></td>
+        </tr>
+    </table>
 
+    <hr>
 
+    <main class="main-content">
 
-        <table>
+        <section class="form-card">
 
-           
-            <tr>
-                <td>Name:</td>
-                <td><input type="text" name="name" placeholder="Enter your name" required></td>
-            </tr>
+            <span class="role-tag">MANAGER PANEL</span>
 
-            <tr>
-                <td>Phone Number:</td>
-                <td><input type="tel" name="phone" placeholder="Enter your number"required></td>
-            </tr>
+            <h2>Manager Registration</h2>
 
-            <tr>
-                <td>Email:</td>
-                <td><input type="email" name="email" placeholder="Enter your email"required></td>
-            </tr>
+            <p class="form-description">
+                Register your manager account
+            </p>
 
-            <tr>
-                <td>Date of Birth:</td>
-                <td><input type="date" name="dob" required></td>
-            </tr>
+            <!-- CHANGED: Added id and novalidate -->
+            <form id="managerForm" action="../../Control/manager_control.php" method="post"
+                  enctype="multipart/form-data" novalidate>
 
-            <tr>
-                <td>Gender:</td>
-                <td>
-                    <input type="radio" name="gender" value="Male" required> Male
-                    <input type="radio" name="gender" value="Female"> Female
-                    <input type="radio" name="gender" value="Other"> Other
-                </td>
-            </tr>
+                <!-- ADDED: Validation message area -->
+                <div id="formMessages"></div>
 
-            <tr>
-                <td>NID Number:</td>
-                <td><input type="text" name="nid" placeholder="Enter your NID number"required></td>
-            </tr>
+                <table class="form-table">
 
-            <tr>
-                <td>Address:</td>
-                <td><textarea name="address" rows="3" cols="30" placeholder="Enter your address"required></textarea></td>
-            </tr>
+                    <tr>
+                        <td><label for="name">Name:</label></td>
+                        <td>
+                            <input type="text" id="name" name="name"
+                            placeholder="Enter your name" required>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Department:</td>
-                <td>
-                    <select name="department" required>
-                        <option value="">Select Department</option>
-                        <option value="Book Inventory">Book Inventory</option>
-                        <option value="Sales and Orders">Sales and Orders</option>
-                        <option value="Customer Service">Customer Service</option>
-                        <option value="Delivery Management">Delivery Management</option>
-                        <option value="Accounts and Finance">Accounts and Finance</option>
-                    </select>
-                </td>
-            </tr>
+                    <tr>
+                        <td><label for="phone">Phone Number:</label></td>
+                        <td>
+                            <input type="tel" id="phone" name="phone"
+                            placeholder="Enter your number" required>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Joining Date:</td>
-                <td><input type="date" name="joining_date" required></td>
-            </tr>
+                    <tr>
+                        <td><label for="email">Email:</label></td>
+                        <td>
+                            <input type="email" id="email" name="email"
+                            placeholder="Enter your email" required>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Work Experience:</td>
-                <td><textarea name="experience" rows="3" cols="30" ></textarea></td>
-            </tr>
+                    <tr>
+                        <td><label for="dob">Date of Birth:</label></td>
+                        <td>
+                            <input type="date" id="dob" name="dob" required>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td>Salary:</td>
-                <td><input type="number" name="salary"placeholder="Enter your desired salary" min="0"></td>
-            </tr>
+                    <tr>
+                        <td>Gender:</td>
+                        <td>
+                            <input type="radio" id="male" name="gender"
+                            value="Male" required>
+                            <label for="male">Male</label>
 
-            <tr>
-                <td>Picture:</td>
-                <td><input type="file" name="picture" accept="image/*" required></td>
-            </tr>
+                            <input type="radio" id="female" name="gender"
+                            value="Female">
+                            <label for="female">Female</label>
 
-            <tr>
-                <td>Password:</td>
-                <td><input type="password" name="password" placeholder="Abcd@123" required></td>
-            </tr>
-             <tr>
-                <td>Confirm Password:</td>
-                <td><input type="password" name="confirm password" placeholder="Rewrite your password" required></td>
-            </tr>
+                            <input type="radio" id="other" name="gender"
+                            value="Other">
+                            <label for="other">Other</label>
+                        </td>
+                    </tr>
 
+                    <tr>
+                        <td><label for="nid">NID Number:</label></td>
+                        <td>
+                            <input type="text" id="nid" name="nid"
+                            inputmode="numeric"
+                            placeholder="Enter your NID number" required>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td><button type="reset">Cancel</button></td>
-                <td><button type="submit">Register</button></td>
-            </tr>
+                    <tr>
+                        <td><label for="address">Address:</label></td>
+                        <td>
+                            <textarea id="address" name="address"
+                            rows="3" cols="30"
+                            placeholder="Enter your address"
+                            required></textarea>
+                        </td>
+                    </tr>
 
-            <tr>
-                <td >
-                    Already have an account?
-                    <button>Login</button>
-                </td>
-            </tr>
+                    <tr>
+                        <td><label for="department">Department:</label></td>
+                        <td>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="Sales and Orders">Sales and Orders</option>
+                                <option value="Customer Service">Customer Service</option>
+                                <option value="Delivery Management">Delivery Management</option>
+                                <option value="Accounts and Finance">Accounts and Finance</option>
+                            </select>
+                        </td>
+                    </tr>
 
-        </table>
+                    <tr>
+                        <td><label for="joining_date">Joining Date:</label></td>
+                        <td>
+                            <input type="date" id="joining_date"
+                            name="joining_date" required>
+                        </td>
+                    </tr>
 
-    </form>
+                    <tr>
+                        <td>
+                            <label for="experience">Work Experience:</label>
+                        </td>
+                        <td>
+                            <textarea id="experience" name="experience"
+                            rows="3" cols="30"
+                            placeholder="Describe your experience"></textarea>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="salary">Salary:</label></td>
+                        <td>
+                            <!-- CHANGED: Minimum salary set to 10000 -->
+                            <input type="number" id="salary" name="salary"
+                            placeholder="Enter your desired salary"
+                            min="10000" required>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="picture">Picture:</label></td>
+                        <td>
+                            <input type="file" id="picture" name="picture"
+                            accept="image/*" required>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><label for="password">Password:</label></td>
+                        <td>
+                            <input type="password" id="password"
+                            name="password"
+                            placeholder="Enter your password" required>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <label for="confirm_password">
+                                Confirm Password:
+                            </label>
+                        </td>
+                        <td>
+                            <input type="password" id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Rewrite your password" required>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" class="button-cell">
+
+                            <button type="reset" class="cancel-btn">
+                                Cancel
+                            </button>
+
+                            <!-- CHANGED: Added registerBtn id -->
+                            <button type="submit" class="register-btn"
+                            id="registerBtn">
+                                Register Manager
+                            </button>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" class="login-link">
+                            Already have an account?
+                            <a href="../Login/login.html">Login</a>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <h3>Contact Information</h3>
+
+        <p>Email: your_choice@gmail.com</p>
+        <p>Phone: 01311317311</p>
+
+        <hr>
+
+        <p>Copyright &copy; 2026 YOUR CHOICE</p>
+
+    </footer>
+
+    <a href="#top" class="fixed-contact">↑ Back to Top</a>
+
+    <!-- ADDED: Connect JavaScript file -->
+    <script src="manager_validation.js"></script>
 
 </body>
 </html>
