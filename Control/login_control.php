@@ -1,65 +1,76 @@
 <?php
-// ---------- Server-side validation ----------
+// ============================================================
+// Login Form - PHP Server-Side Validation
+// File: Control/login_control.php
+// ============================================================
+
 $errors   = [];
 $success  = "";
 $userType = "";
 $name     = "";
 $password = "";
 
-define("MIN_PASSWORD_LENGTH", 8); // must match the minimum used in login.js
+define("MIN_PASSWORD_LENGTH", 6); // must match MIN_PASSWORD_LENGTH in view/Login/login.js
 
 $allowedTypes = ["admin", "customer", "manager", "deliverystaff"];
 
 // If the page is opened directly (GET), send the user to the login form
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+if (!isset($_SERVER["REQUEST_METHOD"]) || $_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../view/Login/login.html");
     exit;
 }
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+function e($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
+}
 
-    // isset() - check that inputs exist, trim() - remove surrounding whitespace
-    $userType = isset($_POST["user_type"]) ? trim($_POST["user_type"]) : "";
-    $name     = isset($_POST["name"])      ? trim($_POST["name"])      : "";
-    $password = isset($_POST["password"])  ? $_POST["password"]        : "";
+function readPostString($key)
+{
+    return (isset($_POST[$key]) && is_string($_POST[$key])) ? $_POST[$key] : "";
+}
 
-    // 1. User category must be selected (empty + in_array)
-    if (empty($userType)) {
-        $errors[] = "Please select a user type.";
-    } elseif (!in_array($userType, $allowedTypes)) {
-        $errors[] = "Invalid user type selected.";
-    }
+// Read and normalize inputs safely
+$userType = trim(readPostString("user_type"));
+$name     = trim(readPostString("name"));
+$password = readPostString("password");
 
-    // 2. Username / email cannot be empty
-    if (empty($name)) {
-        $errors[] = "Name (username or email) cannot be empty.";
-    } else {
-        // 3. If it looks like an email (contains @), it must be a valid email format
-        if (str_contains($name, "@")) {
-            if (!filter_var($name, FILTER_VALIDATE_EMAIL)) {
-                $errors[] = "Please enter a valid email address.";
-            }
-        } else {
-            // otherwise validate as a username
-            if (!preg_match("/^[A-Za-z0-9 ._-]+$/", $name)) {
-                $errors[] = "Name may only contain letters, numbers, spaces, dots, underscores and hyphens.";
-            }
+// 1. User category must be selected and valid
+if ($userType === "") {
+    $errors[] = "Please select a user type.";
+} elseif (!in_array($userType, $allowedTypes, true)) {
+    $errors[] = "Invalid user type selected.";
+}
+
+// 2. Username / email cannot be empty
+if ($name === "") {
+    $errors[] = "Username/Email cannot be empty.";
+} else {
+    // 3. If it looks like an email (contains @), validate email format;
+    //    otherwise validate as a username
+    if (strpos($name, "@") !== false) {
+        if (!filter_var($name, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Please enter a valid email address.";
         }
+    } elseif (!preg_match("/^[A-Za-z0-9 ._-]+$/", $name)) {
+        $errors[] = "Name may only contain letters, numbers, spaces, dots, underscores and hyphens.";
     }
+}
 
-    // 4. Password cannot be empty
-    if (strlen($password) === 0) {
-        $errors[] = "Password cannot be empty.";
-    }
-    // 5. Password must satisfy minimum length
-    elseif (strlen($password) < MIN_PASSWORD_LENGTH) {
-        $errors[] = "Password must be at least " . MIN_PASSWORD_LENGTH . " characters long.";
-    }
+// 4. Password cannot be empty and must satisfy minimum length
+$passwordLength = function_exists("mb_strlen")
+    ? mb_strlen($password, "UTF-8")
+    : strlen($password);
 
-    if (empty($errors)) {
-        $success = "Validation successful. Logging in as " . htmlspecialchars($userType) . "...";
-        // TODO: check credentials against your database / session here
-    }
+if ($password === "") {
+    $errors[] = "Password cannot be empty.";
+} elseif ($passwordLength < MIN_PASSWORD_LENGTH) {
+    $errors[] = "Password must contain at least " . MIN_PASSWORD_LENGTH . " characters.";
+}
+
+if (empty($errors)) {
+    $success = "Validation successful. Logging in as " . $userType . "...";
+    // TODO: check credentials against your database / session here
 }
 ?>
 <!DOCTYPE html>
@@ -94,7 +105,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <h2>Login</h2>
 
-    <form id="loginForm" method="post" action="">
+    <form id="loginForm" method="post" action="" novalidate>
 
         <table>
 
@@ -127,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     name="name"
                     id="name"
                     placeholder="Enter your name"
-                    value="<?php echo htmlspecialchars($name); ?>"
+                    value="<?php echo e($name); ?>"
                     required>
                 </td>
             </tr>
@@ -163,17 +174,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Display Validation Messages -->
 
-    <div id="formMessages">
-        <?php
+    <div id="formMessages"<?php
         if (!empty($errors)) {
-            foreach ($errors as $error) {
-                echo "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
-            }
+            echo ' style="color:red; background-color:#ffe6e6; padding:10px 16px; border-radius:6px;"';
+        } elseif ($success !== "") {
+            echo ' style="color:#1b5e20; background-color:#e6ffe6; padding:10px 16px; border-radius:6px;"';
         }
-        if ($success !== "") {
-            echo "<p style='color:green;'>" . $success . "</p>";
-        }
-        ?>
+    ?>>
+        <?php if (!empty($errors)): ?>
+            <h3>Please Fix The Following Errors:</h3>
+            <ul>
+                <?php foreach ($errors as $error): ?>
+                    <li><?php echo e($error); ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php elseif ($success !== ""): ?>
+            <p><?php echo e($success); ?></p>
+        <?php endif; ?>
     </div>
 
 
