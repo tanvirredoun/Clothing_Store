@@ -31,7 +31,7 @@
 
     <h2>Login</h2>
 
-    <form id="loginForm" method="post" action="../../Control/login_control.php">
+    <form id="loginForm" method="post" action="../../Control/login_control.php" novalidate>
 
         <table>
 
