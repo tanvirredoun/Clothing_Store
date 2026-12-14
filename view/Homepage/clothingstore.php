@@ -15,10 +15,10 @@
 
     <table width="100%">
         <tr>
-            <td align="center"><a href="clothingstore.html">Home</a></td>
-            <td align="center"><a href="about.html">About Us</a></td>
-            <td align="center"><a href="contact.html">Contact Us</a></td>
-            <td align="right"><a href="../Login/login.html">Login</a></td>
+            <td align="center"><a href="clothingstore.php">Home</a></td>
+            <td align="center"><a href="about.php">About Us</a></td>
+            <td align="center"><a href="contact.php">Contact Us</a></td>
+            <td align="right"><a href="../Login/login.php">Login</a></td>
         </tr>
     </table>
 
@@ -52,13 +52,13 @@
 
         <tr>
          <td align="center">
-                <a href="women.html">Women's Collection</a>
+                <a href="women.php">Women's Collection</a>
             </td>
              <td align="center">
-                <a href="men.html">Men's Collection</a>
+                <a href="men.php">Men's Collection</a>
             </td>
             <td align="center">
-                <a href="kid.html">Kid's Collection</a>
+                <a href="kid.php">Kid's Collection</a>
             </td>
         </tr>
 
@@ -114,8 +114,8 @@
     <p align="center">Phone: 01311317311</p>
 
     <p align="center">
-        <a href="about.html">About Us</a> |
-        <a href="contact.html">Contact Us</a>
+        <a href="about.php">About Us</a> |
+        <a href="contact.php">Contact Us</a>
     </p>
 
     <hr>

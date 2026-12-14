@@ -15,8 +15,13 @@ define("MIN_PASSWORD_LENGTH", 6); // must match MIN_PASSWORD_LENGTH in view/Logi
 $allowedTypes = ["admin", "customer", "manager", "deliverystaff"];
 
 // If the page is opened directly (GET), send the user to the login form
+<<<<<<< HEAD
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: ../view/Login/login.php");
+=======
 if (!isset($_SERVER["REQUEST_METHOD"]) || $_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../view/Login/login.html");
+>>>>>>> origin/master
     exit;
 }
 
@@ -88,15 +93,15 @@ if (empty($errors)) {
     <table width="100%">
         <tr>
             <td align="center">
-                <a href="../view/Homepage/clothingstore.html">Home</a>
+                <a href="../view/Homepage/clothingstore.php">Home</a>
             </td>
 
             <td align="center">
-                <a href="../view/Homepage/about.html">About</a>
+                <a href="../view/Homepage/about.php">About</a>
             </td>
 
             <td align="center">
-                <a href="../view/Homepage/contact.html">Contact Us</a>
+                <a href="../view/Homepage/contact.php">Contact Us</a>
             </td>
         </tr>
     </table>
@@ -199,7 +204,7 @@ if (empty($errors)) {
     <p>Don't have an account?</p>
 
     <p>
-        <a href="../view/Customer/c_registration.html">Register</a>
+        <a href="../view/Customer/c_registration.php">Register</a>
     </p>
 
     <hr>

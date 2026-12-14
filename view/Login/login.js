@@ -1,6 +1,11 @@
 // 1. GET HTML ELEMENTS
 
+<<<<<<< HEAD
+/*const loginForm = document.getElementById("loginForm");
+
+=======
 const loginForm = document.getElementById("loginForm");
+>>>>>>> origin/master
 const messages = document.getElementById("formMessages");
 
 const userTypeInput = document.getElementById("user_type");
@@ -128,4 +133,4 @@ if (loginBtn) {
     loginBtn.addEventListener("click", clearMessages);
 }
 
-// END OF LOGIN VALIDATION
+// END OF LOGIN VALIDATION*/

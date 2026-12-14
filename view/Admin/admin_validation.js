@@ -1,6 +1,6 @@
 // 1. GET HTML ELEMENTS
 
-const adminForm = document.getElementById("adminForm");
+/*const adminForm = document.getElementById("adminForm");
 
 const messages = document.getElementById("formMessages");
 
@@ -311,7 +311,7 @@ adminForm.addEventListener("reset", function() {
 
     messages.innerHTML = "";
 
-});
+});*/
 
 
 // END OF ADMIN VALIDATION
