@@ -12,7 +12,7 @@ $allowedTypes = ["admin", "customer", "manager", "deliverystaff"];
 
 // If the page is opened directly (GET), send the user to the login form
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../view/Login/login.html");
+    header("Location: ../view/Login/login.php");
     exit;
 }
 
@@ -77,15 +77,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <table width="100%">
         <tr>
             <td align="center">
-                <a href="../view/Homepage/clothingstore.html">Home</a>
+                <a href="../view/Homepage/clothingstore.php">Home</a>
             </td>
 
             <td align="center">
-                <a href="../view/Homepage/about.html">About</a>
+                <a href="../view/Homepage/about.php">About</a>
             </td>
 
             <td align="center">
-                <a href="../view/Homepage/contact.html">Contact Us</a>
+                <a href="../view/Homepage/contact.php">Contact Us</a>
             </td>
         </tr>
     </table>
@@ -182,7 +182,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <p>Don't have an account?</p>
 
     <p>
-        <a href="../view/Customer/c_registration.html">Register</a>
+        <a href="../view/Customer/c_registration.php">Register</a>
     </p>
 
     <hr>

@@ -14,15 +14,15 @@
     <table width="100%">
         <tr>
             <td align="center">
-                <a href="../Homepage/clothingstore.html">Home</a>
+                <a href="../Homepage/clothingstore.php">Home</a>
             </td>
 
             <td align="center">
-                <a href="../Homepage/about.html">About</a>
+                <a href="../Homepage/about.php">About</a>
             </td>
 
             <td align="center">
-                <a href="../Homepage/contact.html">Contact Us</a>
+                <a href="../Homepage/contact.php">Contact Us</a>
             </td>
         </tr>
     </table>
@@ -107,7 +107,7 @@
     <p>Don't have an account?</p>
 
     <p>
-        <a href="../Customer/c_registration.html">Register</a>
+        <a href="../Customer/c_registration.php">Register</a>
     </p>
 
     <hr>

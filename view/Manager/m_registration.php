@@ -20,9 +20,9 @@
 
     <table class="navigation">
         <tr>
-            <td><a href="../Homepage/clothingstore.html">Home</a></td>
-            <td><a href="../Homepage/about.html">About Us</a></td>
-            <td><a href="../Homepage/contact.html">Contact Us</a></td>
+            <td><a href="../Homepage/clothingstore.php">Home</a></td>
+            <td><a href="../Homepage/about.php">About Us</a></td>
+            <td><a href="../Homepage/contact.php">Contact Us</a></td>
         </tr>
     </table>
 
@@ -207,7 +207,7 @@
                     <tr>
                         <td colspan="2" class="login-link">
                             Already have an account?
-                            <a href="../Login/login.html">Login</a>
+                            <a href="../Login/login.php">Login</a>
                         </td>
                     </tr>
 

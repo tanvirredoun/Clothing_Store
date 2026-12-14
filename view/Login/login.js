@@ -1,7 +1,7 @@
 
 // 1. GET HTML ELEMENTS
 
-const loginForm = document.getElementById("loginForm");
+/*const loginForm = document.getElementById("loginForm");
 
 const messages = document.getElementById("formMessages");
 
@@ -143,4 +143,4 @@ loginForm.addEventListener("reset", function() {
 });
 
 
-// END OF LOGIN VALIDATION
+// END OF LOGIN VALIDATION*/

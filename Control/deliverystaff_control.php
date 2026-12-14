@@ -18,7 +18,7 @@ $availability = "";
 
 // If the page is opened directly (GET), send the user to the form
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../view/DeliveryStaff/ds_registration.html");
+    header("Location: ../view/DeliveryStaff/ds_registration.php");
     exit;
 }
 
@@ -164,10 +164,10 @@ if (empty($errors)) {
 
     <table width="100%">
         <tr>
-            <td align="center"><a href="../view/Homepage/clothingstore.html">Home</a></td>
-            <td align="center"><a href="../view/Homepage/about.html">About Us</a></td>
-            <td align="center"><a href="../view/Homepage/contact.html">Contact Us</a></td>
-            <td align="right"><a href="../view/Login/login.html">Login</a></td>
+            <td align="center"><a href="../view/Homepage/clothingstore.php">Home</a></td>
+            <td align="center"><a href="../view/Homepage/about.php">About Us</a></td>
+            <td align="center"><a href="../view/Homepage/contact.php">Contact Us</a></td>
+            <td align="right"><a href="../view/Login/login.php">Login</a></td>
         </tr>
     </table>
 
@@ -300,7 +300,7 @@ if (empty($errors)) {
             <tr>
                 <td>
                     Already have an account?
-                    <a href="../view/Login/login.html">Login</a>
+                    <a href="../view/Login/login.php">Login</a>
                 </td>
             </tr>
 

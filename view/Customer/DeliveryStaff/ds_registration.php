@@ -9,9 +9,9 @@
     <h1>YOUR CHOICE</h1>
 
    
-    <a href="../Homepage/clothingstore.html">Home</a> |
-    <a href="../Homepage/about.html">About</a> |
-    <a href="../Homepage/contact.html">Contact Us</a>
+    <a href="../Homepage/clothingstore.php">Home</a> |
+    <a href="../Homepage/about.php">About</a> |
+    <a href="../Homepage/contact.php">Contact Us</a>
 
 
     <h2>Deliveryman Registration</h2>
@@ -111,7 +111,7 @@
             <tr>
                 <td >
                     Already have an account?
-                    <a href="../Login/login.html">Login</a>
+                    <a href="../Login/login.php">Login</a>
                 </td>
             </tr>
 

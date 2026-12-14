@@ -16,10 +16,10 @@
 
     <table width="100%">
         <tr>
-            <td align="center"><a href="clothingstore.html">Home</a></td>
-            <td align="center"><a href="about.html">About Us</a></td>
-            <td align="center"><a href="contact.html">Contact Us</a></td>
-            <td align="right"><a href="../Login/login.html">Login</a></td>
+            <td align="center"><a href="clothingstore.php">Home</a></td>
+            <td align="center"><a href="about.php">About Us</a></td>
+            <td align="center"><a href="contact.php">Contact Us</a></td>
+            <td align="right"><a href="../Login/login.php">Login</a></td>
         </tr>
     </table>
 
@@ -71,7 +71,7 @@
     <hr>
 
     <p align="center">
-        <a href="clothingstore.html">&larr; Back to Home</a>
+        <a href="clothingstore.php">&larr; Back to Home</a>
     </p>
 
     <hr>
