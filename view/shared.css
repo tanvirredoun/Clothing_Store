@@ -1,0 +1,132 @@
+/* Shared top-right navigation for every page */
+
+.navigation {
+    position: fixed !important;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+    width: 170px;
+    margin: 0;
+    border: 0;
+    border-radius: 12px;
+    background-color: #0f2a4a;
+    background-image: linear-gradient(135deg, #0f2a4a, #16385e);
+    box-shadow: 0 8px 22px #0f2a4a35;
+    padding: 8px 0;
+}
+
+.navigation tbody,
+.navigation tr {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.navigation td {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    text-align: right;
+    border-bottom: 1px solid #ffffff24;
+}
+
+.navigation tr td:last-child {
+    border-bottom: 0;
+}
+
+.navigation a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+}
+
+.navigation a:hover {
+    color: #0f2a4a;
+    background-color: #d4a72c;
+}
+
+/* Icons */
+.navigation a::before {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+    font-size: 15px;
+}
+
+.navigation a[href*="clothingstore"]::before {
+    content: "\1F3E0";
+}
+
+.navigation a[href*="about"]::before {
+    content: "\2139";
+}
+
+.navigation a[href*="contact"]::before {
+    content: "\2709";
+}
+
+.navigation a[href*="login"]::before {
+    content: "\1F511";
+}
+
+.navigation a[href*="logout"]::before {
+    content: "\1F6AA";
+}
+
+.navigation a[href*="cart"]::before {
+    content: "\1F6D2";
+}
+
+/* Keep every heading centered on the page */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-align: center !important;
+}
+
+.controller-links {
+    text-align: center;
+    color: #5c6b7d;
+    font-size: 13px;
+    padding: 15px 10px;
+}
+
+.controller-links a {
+    color: #0f2a4a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.controller-links a:hover {
+    color: #b8860b;
+    text-decoration: underline;
+}
+
+.fixed-contact {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 999;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background-color: #0f2a4a;
+    color: #ffffff;
+    font-size: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px #0f2a4a40;
+}
+
+.fixed-contact:hover {
+    background-color: #b8860b;
+    color: #0f2a4a;
+}

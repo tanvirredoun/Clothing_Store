@@ -10,13 +10,13 @@ html {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f8f2f4;
+    background-color: #f7f3ea;
     color: #333333;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid #dfc5cf;
+    border-top: 1px solid #d8cbb0;
     margin: 0;
 }
 
@@ -24,7 +24,7 @@ hr {
     position: static;
     text-align: center;
     padding: 25px 10px;
-    background-color: #54152d;
+    background-color: #0f2a4a;
     color: white;
 }
 
@@ -37,7 +37,7 @@ hr {
 .tagline {
     margin-bottom: 0;
     font-style: italic;
-    color: #f4d8e2;
+    color: #e8d8a8;
 }
 
 
@@ -58,13 +58,13 @@ hr {
 
 .navigation a {
     text-decoration: none;
-    color: #54152d;
+    color: #0f2a4a;
     font-weight: bold;
     transition: color 0.3s;
 }
 
 .navigation a:hover {
-    color: #d63384;
+    color: #b8860b;
 }
 
 
@@ -81,8 +81,8 @@ hr {
     padding: 45px 35px 35px;
     background-color: white;
     border-radius: 54px;
-    box-shadow: 0 8px 25px #54152d20;
-    border-top: 5px solid #a52a55;
+    box-shadow: 0 8px 25px #0f2a4a20;
+    border-top: 5px solid #d4a72c;
 }
   
 
@@ -92,7 +92,7 @@ hr {
     margin-top: 12px;
     margin-bottom: 10px;
     text-align: center;
-    color: #54152d;
+    color: #0f2a4a;
     font-size: 28px;
 }
 
@@ -108,8 +108,8 @@ hr {
     top: -5px;
     right: 0;
     padding: 12px 24px;
-    background-color: #a52a55;
-    color: white;
+    background-color: #b8860b;
+    color: #0f2a4a;
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -131,11 +131,11 @@ hr {
 .form-table td:first-child {
     width: 36%;
     font-weight: bold;
-    color: #54152d;
+    color: #0f2a4a;
 }
 
 .form-table tr:not(:last-child) {
-    border-bottom: 1px solid #f0e4e9;
+    border-bottom: 1px solid #e8dfc8;
 }
 
 
@@ -149,11 +149,11 @@ textarea,
 select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #d8c3cc;
+    border: 1px solid #d8cbb0;
     border-radius: 6px;
     font-family: Arial, sans-serif;
     font-size: 14px;
-    background-color: #fffafd;
+    background-color: #fffdf8;
     color: #333333;
     outline: none;
 }
@@ -161,8 +161,8 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: #a52a55;
-    box-shadow: 0 0 5px #a52a5533;
+    border-color: #b8860b;
+    box-shadow: 0 0 5px #d4a72c33;
 }
 
 
@@ -172,7 +172,7 @@ select:focus {
 
 
 input[type="radio"] {
-    accent-color: #a52a55;
+    accent-color: #b8860b;
     cursor: pointer;
 }
 
@@ -208,12 +208,12 @@ button {
 }
 
 .register-btn {
-    background-color: #7c2144;
+    background-color: #17406b;
     color: white;
 }
 
 .register-btn:hover {
-    background-color: #54152d;
+    background-color: #0f2a4a;
     transform: translateY(-2px);
 }
 
@@ -224,7 +224,7 @@ button {
 }
 
 .login-link a {
-    color: #a52a55;
+    color: #b8860b;
     font-weight: bold;
     text-decoration: none;
 }
@@ -237,7 +237,7 @@ button {
 .site-footer {
     text-align: center;
     padding: 25px 10px;
-    background-color: #54152d;
+    background-color: #0f2a4a;
     color: white;
 }
 
@@ -246,7 +246,7 @@ button {
 }
 
 .site-footer hr {
-    border-top-color: #936174;
+    border-top-color: #5c6b7d;
     margin: 20px 0;
 }
 
@@ -257,8 +257,8 @@ button {
     bottom: 20px;
     z-index: 200;
     padding: 12px 16px;
-    background-color: #a52a55;
-    color: white;
+    background-color: #b8860b;
+    color: #0f2a4a;
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
@@ -267,7 +267,7 @@ button {
 }
 
 .fixed-contact:hover {
-    background-color: #54152d;
+    background-color: #0f2a4a;
 }
 
 

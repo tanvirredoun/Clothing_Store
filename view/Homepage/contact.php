@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Your Choice</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/clothingstore/view/shared.css">
 </head>
 
 <body>
@@ -14,12 +15,13 @@
 
     <p align="center">Your Style, Your Fashion!</p>
 
-    <table width="100%">
+    <table class="navigation" width="100%">
         <tr>
             <td align="center"><a href="clothingstore.php">Home</a></td>
             <td align="center"><a href="about.php">About Us</a></td>
             <td align="center"><a href="contact.php">Contact Us</a></td>
             <td align="right"><a href="../Login/login.php">Login</a></td>
+                    <td><a href="cart.php">Cart <span class="cart-count">0</span></a></td>
         </tr>
     </table>
 
@@ -92,6 +94,18 @@
 
     <p align="center">Copyright &copy; 2026 Online Clothing Store</p>
 
+
+    <hr>
+
+    <p class="controller-links">
+        PHP Controllers:
+        <a href="../../Control/admin_control.php">Admin</a> |
+        <a href="../../Control/customer_control.php">Customer</a> |
+        <a href="../../Control/manager_control.php">Manager</a> |
+        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
+        <a href="../../Control/login_control.php">Login</a>
+    </p>
+    <script src="cart.js"></script>
 </body>
 
 </html>

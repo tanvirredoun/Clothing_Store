@@ -1,64 +1,100 @@
-
-body {
-    background-color: #fff0f5;
-    font-family: Arial;
-    margin: 20px;
+* {
+    box-sizing: border-box;
 }
 
-h1 {
-    color: #c2185b;
-    font-size: 40px;
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f3ea;
+    color: #333333;
+}
+
+.site-header {
     text-align: center;
+    padding: 38px 20px;
+    background-color: #0f2a4a;
+    background-image: linear-gradient(135deg, #0f2a4a, #1d4e7c);
+    color: #ffffff;
+}
+
+.site-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 38px;
+    letter-spacing: 11px;
+}
+
+.tagline {
+    margin: 8px 0 0;
+    color: #e8d8a8;
+    font-style: italic;
 }
 
 h2 {
-    color: #8d0f52;
+    color: #0f2a4a;
+    text-align: center;
+    margin: 35px 0 25px;
 }
 
 p {
-    color: #444444;
-    font-size: 16px;
+    color: #555555;
+    text-align: center;
+    font-size: 15px;
 }
 
 hr {
-    border: 1px solid #e8a0bf;
+    border: 0;
+    border-top: 1px solid #d8cbb0;
+    margin: 0;
 }
 
 table {
-    background-color: white;
-    margin: 20px auto;
+    background-color: #ffffff;
+    margin: 0 auto 25px;
     border-collapse: collapse;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #0f2a4a20;
+    overflow: hidden;
 }
 
 td {
-    padding: 10px;
+    padding: 12px;
 }
 
-input, select {
-    padding: 8px;
-    border: 1px solid #e8a0bf;
-    font-family: Arial;
+input,
+select {
+    padding: 9px;
+    border: 1px solid #d8cbb0;
+    border-radius: 6px;
+    background-color: #fffdf8;
+    font-family: Arial, sans-serif;
 }
 
 a {
-    color: #c2185b;
+    color: #0f2a4a;
     text-decoration: none;
     font-weight: bold;
 }
 
 a:hover {
-    color: #880e4f;
+    color: #b8860b;
     text-decoration: underline;
 }
 
 button {
-    background-color: #c2185b;
-    color: white;
-    padding: 8px 12px;
+    background-color: #0f2a4a;
+    color: #ffffff;
+    padding: 10px 16px;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 button:hover {
-    background-color: #880e4f;
+    background-color: #b8860b;
+}
+
+#formMessages {
+    text-align: center;
 }

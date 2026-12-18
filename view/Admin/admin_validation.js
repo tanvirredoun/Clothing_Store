@@ -1,6 +1,6 @@
 // 1. GET HTML ELEMENTS
 
-/*const adminForm = document.getElementById("adminForm");
+const adminForm = document.getElementById("adminForm");
 
 const messages = document.getElementById("formMessages");
 
@@ -252,12 +252,9 @@ adminForm.addEventListener("submit", function(event) {
     let errors = validateAdminForm();
 
 
-    // STOP SUBMISSION AND DISPLAY ERRORS ONLY IF INVALID
+    // SHOW JS LIST, THEN ALLOW SUBMISSION SO PHP INLINE ERRORS CAN DISPLAY
 
     if (errors.length > 0) {
-
-        event.preventDefault();
-
         messages.innerHTML =
             "<h3>Please Fix The Following Errors:</h3>" +
             "<ul>" +
@@ -311,7 +308,7 @@ adminForm.addEventListener("reset", function() {
 
     messages.innerHTML = "";
 
-});*/
+});
 
 
 // END OF ADMIN VALIDATION

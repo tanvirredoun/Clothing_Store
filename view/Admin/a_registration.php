@@ -1,12 +1,48 @@
 
+<?php
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+$errors  = $_SESSION["form_errors"] ?? [];
+$success = $_SESSION["form_success"] ?? "";
+$old     = $_SESSION["form_old"] ?? [];
+unset($_SESSION["form_errors"], $_SESSION["form_success"], $_SESSION["form_old"]);
+
+function e($value)
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
+}
+
+function old($key, $default = "")
+{
+    global $old;
+
+    if (!array_key_exists($key, $old)) {
+        return $default;
+    }
+
+    return is_array($old[$key]) ? $old[$key] : (string) $old[$key];
+}
+function field_error($key)
+{
+    global $errors;
+
+    if (empty($errors[$key])) {
+        return "";
+    }
+
+    return '<p class="php-error" style="color:#b3261e; margin:4px 0 0; font-size:13px;">'
+        . e($errors[$key]) . '</p>';
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <base href="/clothingstore/view/Admin/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Registration</title>
     <link rel="stylesheet" href="a_registration.css">
+    <link rel="stylesheet" href="/clothingstore/view/shared.css">
 </head>
 
 <body id="top">
@@ -23,6 +59,8 @@
             <td><a href="../Homepage/clothingstore.php">Home</a></td>
             <td><a href="../Homepage/about.php">About Us</a></td>
             <td><a href="../Homepage/contact.php">Contact Us</a></td>
+                    <td><a href="../Login/login.php">Login</a></td>
+                    <td><a href="../Homepage/cart.php">Cart <span class="cart-count">0</span></a></td>
         </tr>
     </table>
 
@@ -42,7 +80,13 @@
                   enctype="multipart/form-data" novalidate>
 
                 <!-- ADDED: Validation messages will appear here -->
-                <div id="formMessages"></div>
+                <div id="formMessages">
+<?php if ($success !== ""): ?>
+                        <p style="color:#1b6b43; background:#e6f4ea; padding:8px; border-radius:6px;">
+                            <?php echo e($success); ?>
+                        </p>
+                    <?php endif; ?>
+                </div>
 
                 <table class="form-table">
 
@@ -51,6 +95,7 @@
                         <td>
                             <input type="text" id="name" name="name"
                             placeholder="Enter your name" required>
+                        <?php echo field_error("name"); ?>
                         </td>
                     </tr>
 
@@ -58,6 +103,7 @@
                         <td><label for="dob">Date of Birth:</label></td>
                         <td>
                             <input type="date" id="dob" name="dob" required>
+                        <?php echo field_error("dob"); ?>
                         </td>
                     </tr>
 
@@ -66,6 +112,7 @@
                         <td>
                             <input type="tel" id="phone" name="phone"
                             placeholder="Enter your number" required>
+                        <?php echo field_error("phone"); ?>
                         </td>
                     </tr>
 
@@ -76,6 +123,7 @@
                             <input type="text" id="nid" name="nid"
                             inputmode="numeric"
                             placeholder="Enter your NID number" required>
+                        <?php echo field_error("nid"); ?>
                         </td>
                     </tr>
 
@@ -93,6 +141,7 @@
                             <input type="radio" id="other" name="gender"
                             value="Other">
                             <label for="other">Other</label>
+                        <?php echo field_error("gender"); ?>
                         </td>
                     </tr>
 
@@ -104,6 +153,7 @@
                             <textarea id="experience" name="experience"
                             rows="3" cols="30"
                             placeholder="Describe your experience"></textarea>
+                        <?php echo field_error("experience"); ?>
                         </td>
                     </tr>
 
@@ -128,6 +178,7 @@
                             <input type="checkbox" id="accounting"
                             name="skills[]" value="Accounting">
                             <label for="accounting">Accounting</label>
+                        <?php echo field_error("skills"); ?>
                         </td>
                     </tr>
 
@@ -136,6 +187,7 @@
                         <td>
                             <input type="file" id="picture" name="picture"
                             accept="image/*" required>
+                        <?php echo field_error("picture"); ?>
                         </td>
                     </tr>
 
@@ -144,6 +196,7 @@
                         <td>
                             <input type="password" id="password"
                             name="password" placeholder="Abcd@123" required>
+                        <?php echo field_error("password"); ?>
                         </td>
                     </tr>
 
@@ -157,6 +210,7 @@
                             <input type="password" id="confirm_password"
                             name="confirm_password"
                             placeholder="Rewrite your password" required>
+                        <?php echo field_error("confirm_password"); ?>
                         </td>
                     </tr>
 
@@ -209,5 +263,16 @@
     <!-- ADDED: Connect JavaScript file -->
     <script src="admin_validation.js"></script>
 
+
+    <hr>
+
+    <p class="controller-links">
+        PHP Controllers:
+        <a href="../../Control/admin_control.php">Admin</a> |
+        <a href="../../Control/customer_control.php">Customer</a> |
+        <a href="../../Control/manager_control.php">Manager</a> |
+        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
+        <a href="../../Control/login_control.php">Login</a>
+    </p>
 </body>
 </html>
