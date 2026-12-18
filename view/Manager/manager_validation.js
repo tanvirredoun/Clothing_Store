@@ -185,9 +185,6 @@ managerForm.addEventListener("submit", function(event) {
     let errors = validateManagerForm();
 
     if (errors.length > 0) {
-
-        event.preventDefault();
-
         messages.innerHTML =
             "<h3>Please Fix The Following Errors:</h3>" +
             "<ul>" +
