@@ -5,7 +5,7 @@ const loginForm = document.getElementById("loginForm");
 
 const messages = document.getElementById("formMessages");
 
-const userTypeInput = document.getElementById("user_type");
+const userTypeInput = document.getElementById("type_admin"); // radio group exists
 const nameInput = document.getElementById("name");
 const passwordInput = document.getElementById("password");
 
@@ -18,7 +18,7 @@ function validateLoginForm() {
 
     // Store input values in variables
 
-    let userType = userTypeInput.value;
+    const selectedType = document.querySelector("input[name=\"user_type\"]:checked"); let userType = selectedType ? selectedType.value : "";
     let name = nameInput.value.trim();
     let password = passwordInput.value;
 
@@ -141,3 +141,26 @@ loginForm.addEventListener("reset", function() {
 
 
 // END OF LOGIN VALIDATION
+
+// Register button: go to selected role registration page
+const registerBtn = document.getElementById("registerBtn");
+if (registerBtn) {
+    registerBtn.addEventListener("click", function () {
+        const selected = document.querySelector('input[name="user_type"]:checked');
+        const routes = {
+            admin: "../Admin/a_registration.php",
+            customer: "../Customer/c_registration.php",
+            manager: "../Manager/m_registration.php",
+            deliverystaff: "../DeliveryStaff/ds_registration.php"
+        };
+
+        if (!selected || !routes[selected.value]) {
+            messages.innerHTML = "<p style='color:#b3261e;'>Please select a user type first, then click Register.</p>";
+            messages.style.backgroundColor = "";
+            return;
+        }
+
+        window.location.href = routes[selected.value];
+    });
+}
+

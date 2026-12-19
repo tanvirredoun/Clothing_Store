@@ -5,16 +5,21 @@ if (session_status() === PHP_SESSION_NONE) { session_start(); }
 $errors   = [];
 $success  = "";
 $userType = "";
-$name     = "";
+$name     = isset($_COOKIE["remembered_name"]) ? trim((string) $_COOKIE["remembered_name"]) : "";
 $password = "";
+$remember = isset($_COOKIE["remembered_name"]) && $_COOKIE["remembered_name"] !== "";
 
 define("MIN_PASSWORD_LENGTH", 8); // must match the minimum used in login.js
 
 $allowedTypes = ["admin", "customer", "manager", "deliverystaff"];
 
-// Already logged in visitors are sent straight to the home page.
+// Already logged in visitors are sent to their page.
 if ($_SERVER["REQUEST_METHOD"] !== "POST" && !empty($_SESSION["logged_in"])) {
-    header("Location: /clothingstore/view/Homepage/clothingstore.php");
+    if (($_SESSION["user_type"] ?? "") === "admin") {
+        header("Location: /clothingstore/view/Admin/admin_dashboard.php");
+    } else {
+        header("Location: /clothingstore/view/Homepage/clothingstore.php");
+    }
     exit;
 }
 
@@ -24,6 +29,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $userType = isset($_POST["user_type"]) ? trim($_POST["user_type"]) : "";
     $name     = isset($_POST["name"])      ? trim($_POST["name"])      : "";
     $password = isset($_POST["password"])  ? $_POST["password"]        : "";
+    $remember = isset($_POST["remember_me"]);
 
     // 1. User category must be selected (empty + in_array)
     if (empty($userType)) {
@@ -59,13 +65,57 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($errors)) {
-        // No database yet: valid validation creates the login session.
-        $_SESSION["logged_in"] = true;
-        $_SESSION["user_type"] = $userType;
-        $_SESSION["user_name"] = $name;
+        require_once __DIR__ . "/../model/auth_db.php";
+        try {
+            $user = db_find_user_for_login($userType, $name);
 
-        header("Location: /clothingstore/view/Homepage/clothingstore.php?login=success");
-        exit;
+            if (!$user || !password_verify($password, (string) ($user["password_hash"] ?? ""))) {
+                $errors["password"] = "Invalid credentials or account not found. Please register first.";
+            } else {
+                // New session ID on login (session security).
+                session_regenerate_id(true);
+
+                $_SESSION["logged_in"] = true;
+                $_SESSION["user_type"] = $userType;
+                $_SESSION["user_name"] = (string) ($user["name"] ?? $name);
+                $_SESSION["user_id"]   = (int) ($user["id"] ?? 0);
+
+                // "Remember me" cookie (stores username only, never the password).
+                $cookieOptions = [
+                    "expires"  => $remember ? time() + (86400 * 30) : time() - 3600,
+                    "path"     => "/clothingstore/",
+                    "httponly" => true,
+                    "samesite" => "Lax",
+                ];
+                setcookie("remembered_name", $remember ? (string) ($user["name"] ?? $name) : "", $cookieOptions);
+
+                // Last login cookie for a small welcome message.
+                setcookie("last_login", date("d M Y, h:i A"), [
+                    "expires"  => time() + (86400 * 30),
+                    "path"     => "/clothingstore/",
+                    "httponly" => true,
+                    "samesite" => "Lax",
+                ]);
+
+                if ($userType === "customer") {
+                    $_SESSION["customer_profile"] = [
+                        "name"    => (string) ($user["name"] ?? ""),
+                        "phone"   => (string) ($user["phone"] ?? ""),
+                        "address" => (string) ($user["address"] ?? ""),
+                        "email"   => (string) ($user["email"] ?? ""),
+                    ];
+                }
+
+                if ($userType === "admin") {
+                    header("Location: /clothingstore/view/Admin/admin_dashboard.php");
+                } else {
+                    header("Location: /clothingstore/view/Homepage/clothingstore.php?login=success");
+                }
+                exit;
+            }
+        } catch (Throwable $e) {
+            $errors["password"] = "Database error: could not verify login right now.";
+        }
     }
 }
 

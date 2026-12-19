@@ -72,10 +72,26 @@ if ($confirm === "") {
 }
 
 if (empty($errors)) {
-    // After registering, the user must log in before reaching the home page.
-    $_SESSION["registration_success"] = "Account registered successfully. Please log in with your new account.";
-    header("Location: /clothingstore/view/Login/login.php");
-    exit;
+    require_once __DIR__ . '/../model/customer_db.php';
+    try {
+        $existing = db_find_customer_by_name_or_email($email);
+        if ($existing) {
+            $errors["email"] = "This email is already registered. Please log in.";
+        } else {
+            db_create_customer([
+                'name' => $name,
+                'phone' => $phone,
+                'address' => $address,
+                'email' => $email,
+                'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+            ]);
+            $_SESSION["registration_success"] = "Account registered successfully. Please log in with your new account.";
+            header("Location: /clothingstore/view/Login/login.php");
+            exit;
+        }
+    } catch (Throwable $e) {
+        $errors["email"] = "Database error: could not save registration right now.";
+    }
 }
 
 }

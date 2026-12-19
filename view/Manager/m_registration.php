@@ -59,12 +59,10 @@ function field_error($key)
             <td><a href="../Homepage/clothingstore.php">Home</a></td>
             <td><a href="../Homepage/about.php">About Us</a></td>
             <td><a href="../Homepage/contact.php">Contact Us</a></td>
-                    <td><a href="../Login/login.php">Login</a></td>
-                    <td><a href="../Homepage/cart.php">Cart <span class="cart-count">0</span></a></td>
+            <td><a href="../Login/login.php">Login</a></td>
+            <td><a href="../Homepage/cart.php">Cart <span class="cart-count">0</span></a></td>
         </tr>
     </table>
-
-    <hr>
 
     <main class="main-content">
 
@@ -97,7 +95,7 @@ function field_error($key)
                         <td><label for="name">Name:</label></td>
                         <td>
                             <input type="text" id="name" name="name"
-                            placeholder="Enter your name" required>
+                            placeholder="Enter your name" value="<?php echo e(old("name")); ?>" required>
                         <?php echo field_error("name"); ?>
                         </td>
                     </tr>
@@ -106,7 +104,7 @@ function field_error($key)
                         <td><label for="phone">Phone Number:</label></td>
                         <td>
                             <input type="tel" id="phone" name="phone"
-                            placeholder="Enter your number" required>
+                            placeholder="Enter your number" value="<?php echo e(old("phone")); ?>" required>
                         <?php echo field_error("phone"); ?>
                         </td>
                     </tr>
@@ -115,7 +113,7 @@ function field_error($key)
                         <td><label for="email">Email:</label></td>
                         <td>
                             <input type="email" id="email" name="email"
-                            placeholder="Enter your email" required>
+                            placeholder="Enter your email" value="<?php echo e(old("email")); ?>" required>
                         <?php echo field_error("email"); ?>
                         </td>
                     </tr>
@@ -123,7 +121,7 @@ function field_error($key)
                     <tr>
                         <td><label for="dob">Date of Birth:</label></td>
                         <td>
-                            <input type="date" id="dob" name="dob" required>
+                            <input type="date" id="dob" name="dob" value="<?php echo e(old("dob")); ?>" required>
                         <?php echo field_error("dob"); ?>
                         </td>
                     </tr>
@@ -132,15 +130,15 @@ function field_error($key)
                         <td>Gender:</td>
                         <td>
                             <input type="radio" id="male" name="gender"
-                            value="Male" required>
+                            value="Male" <?php echo old("gender")==="Male" ? "checked" : ""; ?> required>
                             <label for="male">Male</label>
 
                             <input type="radio" id="female" name="gender"
-                            value="Female">
+                            value="Female" <?php echo old("gender")==="Female" ? "checked" : ""; ?>>
                             <label for="female">Female</label>
 
                             <input type="radio" id="other" name="gender"
-                            value="Other">
+                            value="Other" <?php echo old("gender")==="Other" ? "checked" : ""; ?>>
                             <label for="other">Other</label>
                         <?php echo field_error("gender"); ?>
                         </td>
@@ -151,7 +149,7 @@ function field_error($key)
                         <td>
                             <input type="text" id="nid" name="nid"
                             inputmode="numeric"
-                            placeholder="Enter your NID number" required>
+                            placeholder="Enter your NID number" value="<?php echo e(old("nid")); ?>" required>
                         <?php echo field_error("nid"); ?>
                         </td>
                     </tr>
@@ -162,7 +160,7 @@ function field_error($key)
                             <textarea id="address" name="address"
                             rows="3" cols="30"
                             placeholder="Enter your address"
-                            required></textarea>
+                            required><?php echo e(old("address")); ?></textarea>
                         <?php echo field_error("address"); ?>
                         </td>
                     </tr>
@@ -171,11 +169,11 @@ function field_error($key)
                         <td><label for="department">Department:</label></td>
                         <td>
                             <select id="department" name="department" required>
-                                <option value="">Select Department</option>
-                                <option value="Sales and Orders">Sales and Orders</option>
-                                <option value="Customer Service">Customer Service</option>
-                                <option value="Delivery Management">Delivery Management</option>
-                                <option value="Accounts and Finance">Accounts and Finance</option>
+                                <option value="" <?php echo old("department")==="" ? "selected" : ""; ?>>Select Department</option>
+                                <option value="Sales and Orders" <?php echo old("department")==="Sales and Orders" ? "selected" : ""; ?>>Sales and Orders</option>
+                                <option value="Customer Service" <?php echo old("department")==="Customer Service" ? "selected" : ""; ?>>Customer Service</option>
+                                <option value="Delivery Management" <?php echo old("department")==="Delivery Management" ? "selected" : ""; ?>>Delivery Management</option>
+                                <option value="Accounts and Finance" <?php echo old("department")==="Accounts and Finance" ? "selected" : ""; ?>>Accounts and Finance</option>
                             </select>
                         <?php echo field_error("department"); ?>
                         </td>
@@ -185,7 +183,7 @@ function field_error($key)
                         <td><label for="joining_date">Joining Date:</label></td>
                         <td>
                             <input type="date" id="joining_date"
-                            name="joining_date" required>
+                            name="joining_date" value="<?php echo e(old("joining_date")); ?>" required>
                         <?php echo field_error("joining_date"); ?>
                         </td>
                     </tr>
@@ -197,7 +195,7 @@ function field_error($key)
                         <td>
                             <textarea id="experience" name="experience"
                             rows="3" cols="30"
-                            placeholder="Describe your experience"></textarea>
+                            placeholder="Describe your experience"><?php echo e(old("experience")); ?></textarea>
                         <?php echo field_error("experience"); ?>
                         </td>
                     </tr>
@@ -208,7 +206,7 @@ function field_error($key)
                             <!-- CHANGED: Minimum salary set to 10000 -->
                             <input type="number" id="salary" name="salary"
                             placeholder="Enter your desired salary"
-                            min="10000" required>
+                            min="10000" value="<?php echo e(old("salary")); ?>" required>
                         <?php echo field_error("salary"); ?>
                         </td>
                     </tr>
@@ -290,21 +288,13 @@ function field_error($key)
 
     </footer>
 
-    <a href="#top" class="fixed-contact">↑ Back to Top</a>
+    <a href="#top" class="fixed-contact">â†‘ Back to Top</a>
 
     <!-- ADDED: Connect JavaScript file -->
     <script src="manager_validation.js"></script>
-
-
-    <hr>
-
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
 </body>
 </html>
+
+
+
+

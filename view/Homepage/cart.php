@@ -1,3 +1,4 @@
+<?php if (session_status() === PHP_SESSION_NONE) { session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +10,7 @@
     <link rel="stylesheet" href="/clothingstore/view/shared.css">
 </head>
 
-<body class="home-page" id="top">
+<body class="home-page" id="top" data-customer="<?php echo htmlspecialchars((string)($_SESSION["user_name"] ?? "Customer"), ENT_QUOTES, "UTF-8"); ?>">
 
     <header class="site-header">
         <h1>YOUR CHOICE</h1>
@@ -23,7 +24,13 @@
             <td><a href="clothingstore.php">Home</a></td>
             <td><a href="about.php">About Us</a></td>
             <td><a href="contact.php">Contact Us</a></td>
+            <?php if (!empty($_SESSION["logged_in"]) && ($_SESSION["user_type"] ?? "") === "customer"): ?>
+            <td><a href="my_account.php">My Account</a></td>
+            <td><a href="my_orders.php">My Orders</a></td>
+            <td><a href="../Login/logout.php">Logout</a></td>
+            <?php else: ?>
             <td><a href="../Login/login.php">Login</a></td>
+            <?php endif; ?>
             <td><a href="cart.php">Cart <span class="cart-count">0</span></a></td>
         </tr>
     </table>
@@ -46,7 +53,8 @@
 
             <div class="cart-actions">
                 <a href="clothingstore.php" class="btn light">Continue Shopping</a>
-                <button type="button" id="clearCart" class="btn primary">Clear Cart</button>
+                <button type="button" id="clearCart" class="btn light">Clear Cart</button>
+                <button type="button" id="placeOrder" class="btn primary">Place Order</button>
             </div>
 
         </section>
@@ -66,17 +74,13 @@
     <div class="cart-status">&#128722; Cart: <span class="cart-count">0</span></div>
     <div id="cartToast" class="cart-toast"></div>
 
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
-
     <script src="cart.js"></script>
 
 </body>
 
 </html>
+
+
+
+
+

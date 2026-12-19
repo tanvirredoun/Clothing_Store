@@ -18,7 +18,7 @@ $userName = $loggedIn ? (string) $_SESSION["user_name"] : "";
     <link rel="stylesheet" href="/clothingstore/view/shared.css">
 </head>
 
-<body id="top" class="home-page">
+<body id="top" class="home-page" data-customer="<?php echo htmlspecialchars($userName, ENT_QUOTES, "UTF-8"); ?>">
 
     <header class="site-header">
         <h1>YOUR CHOICE</h1>
@@ -31,7 +31,11 @@ $userName = $loggedIn ? (string) $_SESSION["user_name"] : "";
         <tr>
             <td><a href="about.php">About Us</a></td>
             <td><a href="contact.php">Contact Us</a></td>
-            <?php if ($loggedIn): ?>
+            <?php if ($loggedIn && (($_SESSION["user_type"] ?? "") === "customer")): ?>
+                <td><a href="my_account.php">My Account</a></td>
+                <td><a href="my_orders.php">My Orders</a></td>
+                <td><a href="../Login/logout.php">Logout</a></td>
+            <?php elseif ($loggedIn): ?>
                 <td><a href="../Login/logout.php">Logout</a></td>
             <?php else: ?>
                 <td><a href="../Login/login.php">Login</a></td>
@@ -48,9 +52,9 @@ $userName = $loggedIn ? (string) $_SESSION["user_name"] : "";
                 <h2>Fashion for Every You</h2>
                 <p>Fresh styles, comfortable fits and prices you will love.</p>
                 <div class="hero-actions">
-                    <a href="women.php" class="btn primary">Shop Women</a>
-                    <a href="men.php" class="btn light">Shop Men</a>
-                    <a href="kid.php" class="btn light">Shop Kids</a>
+                    <a href="women.php" class="btn primary">Women</a>
+                    <a href="men.php" class="btn light">Men</a>
+                    <a href="kid.php" class="btn light">Kids</a>
                 </div>
                 <?php if ($loggedIn): ?>
                     <p class="section-text welcome-text">
@@ -113,16 +117,12 @@ $userName = $loggedIn ? (string) $_SESSION["user_name"] : "";
 
     <a href="#top" class="fixed-contact">&uarr; Back to Top</a>
 
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
-
     <script src="cart.js"></script>
 </body>
 
 </html>
+
+
+
+
+

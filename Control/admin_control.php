@@ -140,7 +140,34 @@ if ($confirm === "") {
 }
 
 if (empty($errors)) {
-    $success = "Admin registration validated successfully for " . $name . ".";
+    require_once __DIR__ . '/../model/admin_db.php';
+    try {
+        $pictureName = null;
+        if (isset($_FILES['picture']) && ($_FILES['picture']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $uploadDir = __DIR__ . '/../uploads/admins';
+            if (!is_dir($uploadDir)) { @mkdir($uploadDir, 0777, true); }
+            $ext = pathinfo((string)$_FILES['picture']['name'], PATHINFO_EXTENSION);
+            $safeExt = preg_replace('/[^a-zA-Z0-9]/', '', (string)$ext);
+            $pictureName = 'admin_' . time() . '_' . mt_rand(1000,9999) . ($safeExt ? '.' . strtolower($safeExt) : '');
+            @move_uploaded_file($_FILES['picture']['tmp_name'], $uploadDir . '/' . $pictureName);
+        }
+        db_create_admin([
+            'name' => $name,
+            'dob' => $dob,
+            'phone' => $phone,
+            'nid' => $nid,
+            'gender' => $gender,
+            'experience' => $experience,
+            'skills' => implode(', ', $skills),
+            'picture' => $pictureName,
+            'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+        ]);
+        $success = "Admin registration saved to database for " . $name . ".";
+        $_POST = [];
+        $name=$dob=$phone=$nid=$gender=$experience=''; $skills=[];
+    } catch (Throwable $e) {
+        $errors['name'] = "Database error: could not save admin registration right now.";
+    }
 }
 
 }
