@@ -98,3 +98,55 @@ button:hover {
 #formMessages {
     text-align: center;
 }
+
+.user-type-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+}
+
+.user-type-options input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+.user-type-options label {
+    margin-right: 8px;
+    color: #333333;
+    font-weight: normal;
+}
+
+.register-link-btn {
+    background-color: #b8860b;
+    color: #0f2a4a;
+}
+
+.register-link-btn:hover {
+    background-color: #d4a72c;
+}
+
+.register-note {
+    color: #5c6b7d;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.remember-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #333333;
+}
+
+.remember-row input[type=\"checkbox\"] {
+    width: auto;
+    margin: 0;
+}
+
+.cookie-note {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #5c6b7d;
+}

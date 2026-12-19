@@ -177,7 +177,38 @@ if ($confirm === "") {
 }
 
 if (empty($errors)) {
-    $success = "Manager registration validated successfully for " . $name . ".";
+    require_once __DIR__ . '/../model/manager_db.php';
+    try {
+        $pictureName = null;
+        if (isset($_FILES['picture']) && ($_FILES['picture']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $uploadDir = __DIR__ . '/../uploads/managers';
+            if (!is_dir($uploadDir)) { @mkdir($uploadDir, 0777, true); }
+            $ext = pathinfo((string)$_FILES['picture']['name'], PATHINFO_EXTENSION);
+            $safeExt = preg_replace('/[^a-zA-Z0-9]/', '', (string)$ext);
+            $pictureName = 'manager_' . time() . '_' . mt_rand(1000,9999) . ($safeExt ? '.' . strtolower($safeExt) : '');
+            @move_uploaded_file($_FILES['picture']['tmp_name'], $uploadDir . '/' . $pictureName);
+        }
+        db_create_manager([
+            'name' => $name,
+            'phone' => $phone,
+            'email' => $email,
+            'dob' => $dob,
+            'gender' => $gender,
+            'nid' => $nid,
+            'address' => $address,
+            'department' => $department,
+            'joining_date' => $joiningDate,
+            'experience' => $experience,
+            'salary' => (float)$salary,
+            'picture' => $pictureName,
+            'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+        ]);
+        $success = "Manager registration saved to database for " . $name . ".";
+        $_POST = [];
+        $name=$phone=$email=$dob=$gender=$nid=$address=$department=$joiningDate=$experience=$salary='';
+    } catch (Throwable $e) {
+        $errors['name'] = "Database error: could not save manager registration right now.";
+    }
 }
 
 }

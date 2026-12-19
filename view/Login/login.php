@@ -84,19 +84,19 @@ function field_error($key)
                 <td>Select User Type:</td>
 
                 <td>
-                    <select name="user_type" id="user_type" required>
+                    <div class="user-type-options">
+                        <input type="radio" id="type_admin" name="user_type" value="admin" <?php echo old("user_type") === "admin" ? "checked" : ""; ?> required>
+                        <label for="type_admin">Admin</label>
 
-                        <option value="">Select an option</option>
+                        <input type="radio" id="type_customer" name="user_type" value="customer" <?php echo old("user_type") === "customer" ? "checked" : ""; ?>>
+                        <label for="type_customer">Customer</label>
 
-                        <option value="admin">Admin</option>
+                        <input type="radio" id="type_manager" name="user_type" value="manager" <?php echo old("user_type") === "manager" ? "checked" : ""; ?>>
+                        <label for="type_manager">Manager</label>
 
-                        <option value="customer">Customer</option>
-
-                        <option value="manager">Manager</option>
-
-                        <option value="deliverystaff">Delivery Staff</option>
-
-                    </select>
+                        <input type="radio" id="type_delivery" name="user_type" value="deliverystaff" <?php echo old("user_type") === "deliverystaff" ? "checked" : ""; ?>>
+                        <label for="type_delivery">Delivery Staff</label>
+                    </div>
                 <?php echo field_error("user_type"); ?>
                 </td>
             </tr>
@@ -110,6 +110,7 @@ function field_error($key)
                     name="name"
                     id="name"
                     placeholder="Enter your name"
+                    value="<?php echo e(old("name") !== "" ? old("name") : ($name ?? "")); ?>"
                     required>
                 <?php echo field_error("name"); ?>
                 </td>
@@ -129,6 +130,15 @@ function field_error($key)
                 </td>
             </tr>
 
+            <tr>
+                <td>Remember Me:</td>
+                <td>
+                    <label class="remember-row">
+                        <input type="checkbox" name="remember_me" id="remember_me" <?php echo (!empty($remember) || old("remember_me") !== "") ? "checked" : ""; ?>>
+                        Remember my username (30 days)
+                    </label>
+                </td>
+            </tr>
 
             <tr>
                 <td>
@@ -145,6 +155,10 @@ function field_error($key)
     </form>
 
 
+    <?php if (!empty($_COOKIE["last_login"])): ?>
+        <p class="cookie-note">Last login (cookie): <?php echo e((string) $_COOKIE["last_login"]); ?></p>
+    <?php endif; ?>
+
     <!-- Display Validation Messages -->
 
     <div id="formMessages">
@@ -159,8 +173,9 @@ function field_error($key)
     <p>Don't have an account?</p>
 
     <p>
-        <a href="../Customer/c_registration.php">Register</a>
+        <button type="button" id="registerBtn" class="register-link-btn">Register</button>
     </p>
+    <p class="register-note">Select a user type above, then click Register.</p>
 
     <hr>
 
@@ -170,18 +185,7 @@ function field_error($key)
     <!-- JavaScript File -->
 
     <script src="login.js"></script>
-
-
-    <hr>
-
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
 </body>
 
 </html>
+

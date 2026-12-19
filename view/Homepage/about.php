@@ -1,6 +1,6 @@
+<?php if (session_status() === PHP_SESSION_NONE) { session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,90 +8,79 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/clothingstore/view/shared.css">
 </head>
+<body class="home-page" id="top" data-customer="<?php echo htmlspecialchars((string)($_SESSION["user_name"] ?? "Customer"), ENT_QUOTES, "UTF-8"); ?>">
 
-<body>
+    <header class="site-header">
+        <h1>YOUR CHOICE</h1>
+        <p class="tagline">Your Style, Your Fashion!</p>
+    </header>
 
-    <h1 align="center">YOUR CHOICE</h1>
-
-    <p align="center">Your Style, Your Fashion!</p>
+    <hr>
 
     <table class="navigation" width="100%">
         <tr>
-            <td align="center"><a href="clothingstore.php">Home</a></td>
-            <td align="center"><a href="about.php">About Us</a></td>
-            <td align="center"><a href="contact.php">Contact Us</a></td>
-            <td align="right"><a href="../Login/login.php">Login</a></td>
-                    <td><a href="cart.php">Cart <span class="cart-count">0</span></a></td>
+            <td><a href="clothingstore.php">Home</a></td>
+            <td><a href="about.php">About Us</a></td>
+            <td><a href="contact.php">Contact Us</a></td>
+            <?php if (!empty($_SESSION["logged_in"]) && ($_SESSION["user_type"] ?? "") === "customer"): ?>
+            <td><a href="my_account.php">My Account</a></td>
+            <td><a href="my_orders.php">My Orders</a></td>
+            <td><a href="../Login/logout.php">Logout</a></td>
+            <?php else: ?>
+            <td><a href="../Login/login.php">Login</a></td>
+            <?php endif; ?>
+            <td><a href="cart.php">Cart <span class="cart-count">0</span></a></td>
         </tr>
     </table>
 
-    <hr>
+    <main class="main-content">
+        <section class="home-card">
+            <h2>About Us</h2>
+            <p class="section-text">
+                <strong>Your Choice</strong> is an online clothing store that brings fashionable and affordable
+                outfits to your doorstep. We started with a simple idea: everyone deserves to look good without
+                spending too much.
+            </p>
+            <p class="section-text">
+                We offer collections for women, men and kids, carefully selected for comfort, quality and style.
+                Our team works with trusted suppliers so every order meets the standard our customers expect.
+            </p>
 
-    <h2 align="center">About Us</h2>
+            <div class="home-section">
+                <h2>Why Shop With Us?</h2>
+                <div class="product-grid about-grid">
+                    <article class="product-card">
+                        <h3>Quality</h3>
+                        <p>Fabric and stitching are checked before every order is shipped.</p>
+                    </article>
+                    <article class="product-card">
+                        <h3>Affordable Prices</h3>
+                        <p>Special offers and discounts on selected products for every budget.</p>
+                    </article>
+                    <article class="product-card">
+                        <h3>Fast Delivery</h3>
+                        <p>Reliable delivery across the country with friendly customer support.</p>
+                    </article>
+                </div>
+            </div>
 
-    <table border="1" width="100%" cellpadding="10">
-        <tr>
-            <td align="center" width="35%">
-                <img src="../../Image/home.jpeg" alt="Our Store" width="220">
-            </td>
+            <div class="cart-actions">
+                <a href="clothingstore.php" class="btn light">Back to Home</a>
+                <a href="women.php" class="btn primary">Shop Now</a>
+            </div>
+        </section>
+    </main>
 
-            <td>
-                <p>
-                    <b>Your Choice</b> is an online clothing store that brings
-                    fashionable and affordable outfits to your doorstep. We
-                    started with a simple idea: everyone deserves to look good
-                    without spending too much.
-                </p>
+    <footer class="site-footer">
+        <h3>Contact Information</h3>
+        <p>Email: your_choice@gmail.com</p>
+        <p>Phone: 01311317311</p>
+        <hr>
+        <p>Copyright &copy; 2026 YOUR CHOICE</p>
+    </footer>
 
-                <p>
-                    We offer collections for women, men and kids, carefully
-                    selected for comfort, quality and style. Our team works
-                    with trusted suppliers so that every order meets the
-                    standard our customers expect.
-                </p>
-            </td>
-        </tr>
-    </table>
-
-    <hr>
-
-    <h3 align="center">Why Shop With Us?</h3>
-
-    <table border="1" width="100%" cellpadding="10">
-        <tr>
-            <th>Quality</th>
-            <th>Affordable Prices</th>
-            <th>Delivery</th>
-        </tr>
-        <tr>
-            <td>Fabric and stitching checked before every order is shipped.</td>
-            <td>Special offers and up to 20% discount on selected products.</td>
-            <td>Fast delivery across the country with order tracking.</td>
-        </tr>
-    </table>
-
-    <hr>
-
-    <p align="center">
-        <a href="clothingstore.php">&larr; Back to Home</a>
-    </p>
-
-    <hr>
-
-    <p align="center">Copyright &copy; 2026 Online Clothing Store</p>
-
-
-    <hr>
-
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
+    <a href="#top" class="fixed-contact">&uarr; Back to Top</a>
+    <div id="cartToast" class="cart-toast"></div>
     <script src="cart.js"></script>
 </body>
-
 </html>

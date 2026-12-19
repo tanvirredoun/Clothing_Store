@@ -90,7 +90,7 @@ function field_error($key)
                         <td><label for="name">Name:</label></td>
                         <td>
                             <input type="text" id="name" name="name"
-                            placeholder="Enter your name" required>
+                            placeholder="Enter your name" value="<?php echo e(old("name")); ?>" required>
                         <?php echo field_error("name"); ?>
                         </td>
                     </tr>
@@ -99,7 +99,7 @@ function field_error($key)
                         <td><label for="phone">Phone Number:</label></td>
                         <td>
                             <input type="tel" id="phone" name="phone"
-                            placeholder="Enter your number" required>
+                            placeholder="Enter your number" value="<?php echo e(old("phone")); ?>" required>
                         <?php echo field_error("phone"); ?>
                         </td>
                     </tr>
@@ -108,7 +108,7 @@ function field_error($key)
                         <td><label for="address">Address:</label></td>
                         <td>
                             <textarea id="address" name="address" rows="3"
-                            placeholder="Enter your address" required></textarea>
+                            placeholder="Enter your address" required><?php echo e(old("address")); ?></textarea>
                         <?php echo field_error("address"); ?>
                         </td>
                     </tr>
@@ -117,7 +117,7 @@ function field_error($key)
                         <td><label for="email">Email:</label></td>
                         <td>
                             <input type="email" id="email" name="email"
-                            placeholder="Enter your email" required>
+                            placeholder="Enter your email" value="<?php echo e(old("email")); ?>" required>
                         <?php echo field_error("email"); ?>
                         </td>
                     </tr>
@@ -172,18 +172,8 @@ function field_error($key)
     </footer>
 
     <a href="../Homepage/clothingstore.php" class="fixed-contact">Back to Home</a>
-
-
-    <hr>
-
-    <p class="controller-links">
-        PHP Controllers:
-        <a href="../../Control/admin_control.php">Admin</a> |
-        <a href="../../Control/customer_control.php">Customer</a> |
-        <a href="../../Control/manager_control.php">Manager</a> |
-        <a href="../../Control/deliverystaff_control.php">Delivery Staff</a> |
-        <a href="../../Control/login_control.php">Login</a>
-    </p>
 </body>
 
 </html>
+
+
